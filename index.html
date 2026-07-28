@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作業チェックリスト</title>
+<script>
+(function () {
+  // カレンダーの ?case=案件No を受け取り、チェックリスト(GAS)へ転送する。
+  // ★アプリを再デプロイして /exec が変わったら、下の EXEC だけ差し替え。
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwAv_SwcKJoSBoYkKgMU0lbvEe7w1njOfrgIOqa9rJcg7yniTrz9bdr4YaKhXw9Q53S/exec';
+  var p = new URLSearchParams(location.search);
+  var c = p.get('case') || '';
+  location.replace(EXEC + '?view=checklist&case=' + encodeURIComponent(c));
+})();
+</script>
+<p style="font-family:system-ui,sans-serif;padding:24px;text-align:center;color:#333">チェックリストを開いています…</p>
